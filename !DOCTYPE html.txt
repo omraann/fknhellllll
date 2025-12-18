@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مملكة بلّورد</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #000;
+      --bg-secondary: #0a0a0a;
+      --gold-primary: #D4AF37;
+      --gold-secondary: #b89e2e;
+      --text-primary: #F8F3E6;
+      --text-secondary: #ccc;
+      --cyan-glow: #00BFFF;
+      --cyan-secondary: #0099cc;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Noto Sans Arabic', 'Tajawal', system-ui, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.03) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.03) 0%, transparent 20%);
+      min-height: 100vh;
+    }
+
+    /* Qur'anic diacritics support */
+    body {
+      font-feature-settings: "liga", "dlig", "calt";
+      -webkit-font-feature-settings: "liga", "dlig", "calt";
+      -moz-font-feature-settings: "liga", "dlig", "calt";
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navigation Styles */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 12px 0;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #f9d71c, #D4AF37, #a67c2a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      cursor: pointer;
+      letter-spacing: -0.5px;
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      display: flex;
+      align-items: center;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: 1px solid transparent;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--gold-primary);
+      border-color: rgba(212, 175, 55, 0.4);
+      background: rgba(212, 175, 55, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .nav-links a.active {
+      background: rgba(212, 175, 55, 0.15);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+    }
+
+    .nav-links svg {
+      margin-left: 6px;
+      width: 18px;
+      height: 18px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--gold-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Page Content Styles */
+    main {
+      padding-top: 100px;
+      min-height: calc(100vh - 200px);
+    }
+
+    .page {
+      display: none;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-primary), transparent);
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+      background: linear-gradient(to right, #f9d71c, #D4AF37, #a67c2a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 10px rgba(212, 175, 55, 0.2);
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--gold-primary);
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin: 24px 0 16px;
+      color: #e6d39c;
+    }
+
+    p {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      margin-bottom: 16px;
+      color: var(--text-secondary);
+    }
+
+    .section {
+      margin-bottom: 60px;
+      background: rgba(10, 10, 10, 0.6);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 16px;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100px;
+      height: 100px;
+      background: rgba(212, 175, 55, 0.05);
+      border-radius: 0 0 0 100px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .card {
+      background: rgba(20, 20, 20, 0.7);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 12px;
+      padding: 24px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      border-color: rgba(212, 175, 55, 0.6);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 60px;
+      height: 60px;
+      background: rgba(212, 175, 55, 0.08);
+      border-radius: 0 0 0 60px;
+    }
+
+    .rank-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 32px;
+    }
+
+    .avatar {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-primary);
+      background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 3rem;
+    }
+
+    .lord-avatar {
+      background: linear-gradient(45deg, #2d1b00, #5e3a00);
+      border-color: #ffdc73;
+    }
+
+    .quote {
+      font-style: italic;
+      color: #d4b780;
+      margin: 16px 0;
+      border-right: 3px solid var(--gold-primary);
+      padding-right: 16px;
+      font-size: 1.2rem;
+    }
+
+    .symbol {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+      color: var(--gold-primary);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      background: linear-gradient(to right, var(--gold-primary), var(--gold-secondary));
+      color: #000;
+      font-weight: 700;
+      font-size: 1.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      margin-top: 24px;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .empty-state .symbol {
+      font-size: 5rem;
+      margin-bottom: 24px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 20px 0;
+    }
+
+    .faq-question {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--gold-primary);
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .faq-question svg {
+      margin-left: 12px;
+      flex-shrink: 0;
+    }
+
+    .faq-answer {
+      margin-top: 12px;
+      padding-right: 28px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    /* Footer Styles */
+    footer {
+      background: rgba(0, 0, 0, 0.9);
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      padding: 32px 0;
+      margin-top: 40px;
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+    }
+
+    /* Robot Assistant Styles */
+    .robot-container {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;
+      direction: ltr;
+    }
+
+    .speech-bubble {
+      position: absolute;
+      bottom: 100%;
+      right: 0;
+      width: 280px;
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 5px 25px rgba(0, 191, 255, 0.25);
+      transform-origin: bottom right;
+      animation: bubbleAppear 0.4s ease forwards;
+    }
+
+    @keyframes bubbleAppear {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .speech-bubble::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      right: 25px;
+      width: 16px;
+      height: 16px;
+      background: rgba(0, 0, 0, 0.92);
+      border-top: 1px solid rgba(212, 175, 55, 0.3);
+      border-right: 1px solid rgba(212, 175, 55, 0.3);
+      transform: rotate(45deg);
+    }
+
+    .bubble-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 12px;
+      color: var(--gold-primary);
+    }
+
+    .bubble-header svg {
+      width: 20px;
+      height: 20px;
+      margin-left: 8px;
+    }
+
+    .bubble-title {
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .bubble-content {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .robot {
+      position: relative;
+      width: 120px;
+      height: 140px;
+      cursor: pointer;
+      transform-origin: bottom center;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .robot-base-glow {
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 25px;
+      background: radial-gradient(circle, rgba(0, 191, 255, 0.4) 0%, transparent 70%);
+      border-radius: 50%;
+      filter: blur(10px);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+
+    .robot-body {
+      position: relative;
+      background: linear-gradient(to bottom, #e0e0e0, #b0b0b0);
+      border: 2px solid #666;
+      border-radius: 16px;
+      width: 100%;
+      height: 110px;
+      overflow: hidden;
+    }
+
+    .robot-head {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 75px;
+      height: 50px;
+      background: linear-gradient(to bottom, #f0f0f0, #d0d0d0);
+      border: 2px solid #666;
+      border-radius: 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .antenna {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 20px;
+      background: #888;
+      border-radius: 2px;
+    }
+
+    .antenna-tip {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 10px;
+      background: #ff4444;
+      border: 2px solid white;
+      border-radius: 50%;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49%, 51%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .robot-face {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .eye {
+      width: 10px;
+      height: 10px;
+      background: #00a8ff;
+      border: 1px solid #005580;
+      border-radius: 50%;
+      position: relative;
+      animation: blinkEye 5s infinite;
+    }
+
+    @keyframes blinkEye {
+      0%, 49%, 51%, 100% { height: 10px; margin-top: 0; }
+      50% { height: 1px; margin-top: 4.5px; }
+    }
+
+    .arm {
+      position: absolute;
+      bottom: 15px;
+      width: 6px;
+      height: 25px;
+      background: #c0c0c0;
+      border: 1px solid #666;
+      border-radius: 3px;
+    }
+
+    .arm-right {
+      right: 15px;
+      transform-origin: top center;
+      animation: wave 2s 1;
+    }
+
+    @keyframes wave {
+      0% { transform: rotate(0deg); }
+      25% { transform: rotate(25deg); }
+      50% { transform: rotate(-15deg); }
+      75% { transform: rotate(25deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .arm-left {
+      left: 15px;
+    }
+
+    .chest-plate {
+      position: absolute;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 4px;
+      background: var(--gold-primary);
+      border-radius: 2px;
+    }
+
+    .chest-light {
+      position: absolute;
+      top: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 18px;
+      background: #ff4444;
+      border: 2px solid white;
+      border-radius: 50%;
+      animation: blink 3s infinite;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      width: 26px;
+      height: 26px;
+      background: #ff5555;
+      border: 2px solid white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .close-btn:hover {
+      background: #ff3333;
+      transform: scale(1.1);
+    }
+
+    /* Animations */
+    .animate-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .animate-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+      animation: shimmer 2.5s infinite;
+    }
+
+    @keyframes shimmer {
+      100% { left: 100%; }
+    }
+
+    /* Decorative Elements */
+    .decoration {
+      position: fixed;
+      border-radius: 50%;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.15;
+    }
+
+    .decoration-1 {
+      top: 15%;
+      left: 10%;
+      width: 300px;
+      height: 300px;
+      background: var(--gold-primary);
+      filter: blur(100px);
+    }
+
+    .decoration-2 {
+      bottom: 10%;
+      right: 5%;
+      width: 400px;
+      height: 400px;
+      background: var(--cyan-glow);
+      filter: blur(120px);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        right: 0;
+        background: rgba(0, 0, 0, 0.95);
+        flex-direction: column;
+        width: 100%;
+        padding: 20px 0;
+        gap: 0;
+        transform: translateY(-150%);
+        transition: transform 0.4s ease;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        border-top: 1px solid rgba(212, 175, 55, 0.3);
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 16px 24px;
+        border-radius: 0;
+        text-align: right;
+        margin: 0;
+        font-size: 1.3rem;
+      }
+
+      h1 {
+        font-size: 2.6rem;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .speech-bubble {
+        width: 240px;
+        left: auto;
+        right: 30px;
+      }
+
+      .robot {
+        width: 90px;
+        height: 105px;
+      }
+
+      .robot-head {
+        top: -20px;
+        width: 55px;
+        height: 35px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .section {
+        padding: 24px 16px;
+      }
+
+      .speech-bubble {
+        width: 200px;
+        font-size: 0.85rem;
+      }
+
+      .robot {
+        width: 80px;
+        height: 95px;
+      }
+    }
+
+    /* Utility Classes */
+    .text-center {
+      text-align: center;
+    }
+
+    .mt-4 {
+      margin-top: 16px;
+    }
+
+    .mb-4 {
+      margin-bottom: 16px;
+    }
+
+    .mt-6 {
+      margin-top: 40px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="decoration decoration-1"></div>
+  <div class="decoration decoration-2"></div>
+
+  <nav>
+    <div class="container nav-container">
+      <div class="logo" id="home-link">درﻮﻠﺑ ﺔﻜﻠﻤﻣ</div>
+      
+      <button class="menu-toggle" id="menu-toggle">☰</button>
+      
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#" class="active" data-page="home"><span>🏠</span> الرئيسية</a></li>
+        <li><a href="#" data-page="ranks"><span>👑</span> الرتب العليا</a></li>
+        <li><a href="#" data-page="join"><span>🌟</span> الانضمام</a></li>
+        <li><a href="#" data-page="councils"><span>🔱</span> المجالس</a></li>
+        <li><a href="#" data-page="committees"><span>🔍</span> اللجان</a></li>
+        <li><a href="#" data-page="unions"><span>🏛️</span> النقابات</a></li>
+        <li><a href="#" data-page="faq"><span>❓</span> الأسئلة</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Home Page -->
+    <section id="home" class="page active">
+      <div class="hero">
+        <h1>مـرحـبـًا بِـكُـم في مـمـلـكـة بـلّـورد</h1>
+        <p class="subtitle">أهلاً بكم في مملكة بلّورد، عالم مليء بالإثارة والمغامرة للمهتمين بالأنمي. هنا، ستجدون مجتمعًا نابضًا بالحياة يجمع بين عُشاق الأنمي من جميع أنحاء الوطن العربي.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>تـاريـخ الـتـأسـيـس</h2>
+          <p>تأسست مملكة بلّورد في 20 يناير 2024، وتمت إعادة إفتتاح المملكة في 1 يناير 2026، لتكون واجهة جديدة لعشاق الأنمي.</p>
+        </div>
+        
+        <div class="card">
+          <h2>مـعـنـى الإسـم</h2>
+          <p>اسم "بـلّـورد" مستوحى من كلمة "الـجـحـيـم"، ليعكس الشغف المتقد لأعضاء المملكة.</p>
+        </div>
+        
+        <div class="card">
+          <h2>الـرؤيـة الـمُـسـتـقـبـلـيـة</h2>
+          <p>تهدُف بلّورد لتصبح أكبر تجمع لمحبي الأنمي بجميع أنحاء الوطن العربي.</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>الـمـجـالـس الـمـتـنـوعـة</h2>
+          <p>يتكون النظام من مجموعة مجالس متخصصة تُدير شؤون المملكة.</p>
+        </div>
+        
+        <div class="card">
+          <h2>الأقـسـام الـداخـلـيـة</h2>
+          <p>تحتوي المجالس على أقسام متعددة لتنظيم القوانين والفعاليات.</p>
+        </div>
+        
+        <div class="card">
+          <h2>الـتـرفـيـه والـبـطـولات</h2>
+          <p>تنظم المجالس أنشطة ترفيهية وبطولات لأعضاء المملكة.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ranks Page -->
+    <section id="ranks" class="page">
+      <div class="hero">
+        <h1>الرتب العليا في المملكة</h1>
+        <p>أرفع الرتب في مملكة بلّورد، الذين يُشرفون على إدارة شؤون المملكة ويُحافظون على نظمها</p>
+      </div>
+
+      <div class="section">
+        <div class="rank-card">
+          <div class="avatar lord-avatar">👑</div>
+          <h2>اللورد ساسكي</h2>
+          <p class="rank-title" style="color: var(--gold-primary); font-weight: 600; margin: 8px 0;">المستشار</p>
+          <p class="quote">"نَحْنُ الفُرَصُ الضَّائِعَة، نَحْنُ الَّذِي لاَ نَتَكَرَّر"</p>
+          <img src="https://placehold.co/120x120/000000/D4AF37?text=ساسكي" alt="صورة ساسكي" style="width: 100px; height: 100px; border-radius: 50%; border: 2px solid var(--gold-primary); margin-top: 15px;">
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="text-center">الجنرالات</h2>
+        <div class="grid">
+          <div class="rank-card">
+            <div class="avatar">🎖️</div>
+            <h3>أندرو</h3>
+            <p class="quote">"لا أحتاجُ أن أُخلَّد، فـأنا الطريق، وأنتَ حشرةٌ تُداسُ ولا تُذكَر"</p>
+            <img src="https://placehold.co/100x100/000000/D4AF37?text=أندرو" alt="صورة أندرو" style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--gold-secondary);">
+          </div>
+          
+          <div class="rank-card">
+            <div class="avatar">🎖️</div>
+            <h3>لاو</h3>
+            <p class="quote">"أَنَا الَّذِي أَصْنَعُ الْقَوَانِينَ وَأَفْرِضُ الْقَوَاعِدَ وَأَحْكُمُ بِالْعَدْلِ"</p>
+            <img src="https://placehold.co/100x100/000000/D4AF37?text=لاو" alt="صورة لاو" style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--gold-secondary);">
+          </div>
+          
+          <div class="rank-card">
+            <div class="avatar">🎖️</div>
+            <h3>مادارا</h3>
+            <p class="quote">"قُلْ لِكَثيرِ الحاقدينَ تَزاحَموا مـا ضـاقَ بـحـرُ الـمـجـدِ، إن كَثُرَ الزَّبَدُ"</p>
+            <img src="https://placehold.co/100x100/000000/D4AF37?text=مادارا" alt="صورة مادارا" style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--gold-secondary);">
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="text-center">المستشارون</h2>
+        <div class="grid">
+          <div class="rank-card">
+            <div class="avatar">✨</div>
+            <h3>رايزل</h3>
+            <p class="quote">"@عمران مقولة رايزل"</p>
+            <img src="https://placehold.co/100x100/000000/D4AF37?text=رايزل" alt="صورة رايزل" style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--gold-secondary);">
+          </div>
+          
+          <div class="rank-card">
+            <div class="avatar">✨</div>
+            <h3>كانيكي</h3>
+            <p class="quote">"قُلْ لِلباحِثينَ عَن عُيوبي مـا الـبـدرُ فـي نُـقـصـانِـهِ إلا هِـلـالُ"</p>
+            <img src="https://placehold.co/100x100/000000/D4AF37?text=كانيكي" alt="صورة كانيكي" style="width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--gold-secondary);">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Join Page -->
+    <section id="join" class="page">
+      <div class="hero">
+        <h1>شروط ومميزات الانضمام</h1>
+        <p>تعرّف على الشروط الواجب توافرها والمزايا التي ستحصل عليها عند الانضمام إلى مملكة بلّورد</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h2>✓ شروط الانضمام</h2>
+          <ul style="padding-right: 20px; margin-top: 16px; color: var(--text-secondary);">
+            <li style="margin-bottom: 12px; padding-right: 10px; position: relative;">• الالتزام بقوانين المملكة واحترام جميع الأعضاء</li>
+            <li style="margin-bottom: 12px; padding-right: 10px; position: relative;">• الاهتمام بالأنمي والثقافة اليابانية بشكل عام</li>
+            <li style="margin-bottom: 12px; padding-right: 10px; position: relative;">• التفاعل اليومي مع المجتمع والمشاركة في الأنشطة</li>
+            <li style="margin-bottom: 12px; padding-right: 10px; position: relative;">• الحفاظ على سرية المعلومات الداخلية للمملكة</li>
+            <li style="padding-right: 10px; position: relative;">• تقديم الاحترام للرتب العليا والالتزام بهرمية المملكة</li>
+          </ul>
+        </div>
+        
+        <div class="card">
+          <h2>★ مميزات العضوية</h2>
+          <ul style="padding-right: 20px; margin-top: 16px; color: var(--text-secondary);">
+            <li style="margin-bottom: 12px; padding-right: 10px; position: relative;">• الانتماء إلى أكبر تجمع عربي لعشاق الأنمي</li>
+            <li style="margin-bottom: 12px; padding-right: 10px; position: relative;">• المشاركة في البطولات والفعاليات الحصرية</li>
+            <li style="margin-bottom: 12px; padding-right: 10px; position: relative;">• التعرف على أصدقاء جدد يشاركونك نفس الاهتمامات</li>
+            <li style="margin-bottom: 12px; padding-right: 10px; position: relative;">• فرص للترقي في الرتب والحصول على مسؤوليات</li>
+            <li style="padding-right: 10px; position: relative;">• دعم فني وتعليمي لمحبي الرسم وصناعة المحتوى</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="text-center mt-6">
+        <button class="btn">تقديم طلب انضمام</button>
+        <p style="color: var(--text-secondary); margin-top: 12px; font-size: 1.05rem;">سيتم فتح باب القبول قريباً - تابع إعلانات المملكة</p>
+      </div>
+    </section>
+
+    <!-- Councils Page -->
+    <section id="councils" class="page">
+      <div class="hero">
+        <h1>مجالس المملكة</h1>
+        <p>تعرف على المجالس المختلفة التي تُدير شؤون مملكة بلّورد وتنظم أنشطتها</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="symbol">🔱</div>
+          <h2>المجلس الأعلى</h2>
+          <p>المجلس المسؤول عن جميع مجالس وأركان مملكة بلّورد، وهو المسؤول عن جميع قرارات المملكة، ويصدر عنه القرار النهائي المُلزم، ويُحدد المسار العام للمملكة، بما يضمن الانضباط والاستمرارية.</p>
+        </div>
+        
+        <div class="card">
+          <div class="symbol">📜</div>
+          <h2>مجلس الريڤيون</h2>
+          <p>المجلس الإعلامي لمملكة بلّورد، يضم المجلس صحيفة المملكة وفرع المقابلات الخاص بمملكة بلّورد، وإعلانات المملكة.</p>
+        </div>
+        
+        <div class="card">
+          <div class="symbol">🎭</div>
+          <h2>مجلس ڤاليريا</h2>
+          <p>مجلس الفعاليات التابع لمملكة بلّورد، والمسؤول عن تنظيم جميع البطولات و المنافسات داخل المملكة.</p>
+        </div>
+        
+        <div class="card">
+          <div class="symbol">🎻</div>
+          <h2>مجلس الكوينشي</h2>
+          <p>مجلس يضم جروبات فرعية يُطلق عليها مسمى "واحـات" و "شُـعـب" مملكة بلّورد، "الكتائب و الأركان"، وهي جروبات فرعية تابعة للمملكة مُتخصصة لتنفيذ الطلبات.</p>
+        </div>
+        
+        <div class="card">
+          <div class="symbol">🎩</div>
+          <h2>مجلس مارتل</h2>
+          <p>والذي يضم جميع قطاعات المملكة، السفارة، البنوك، والمتاجر.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Committees Page -->
+    <section id="committees" class="page">
+      <div class="hero">
+        <h1>لجان المملكة</h1>
+        <p>تعرّف على اللجان المتخصصة التي تُساهم في تنظيم أنشطة المملكة ومراقبة أدائها</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="symbol">🔍</div>
+          <h2>لجنة المراقبة</h2>
+          <p>هي اللجنة المسؤولة عن مُراقبة النقابات خاصةً بأوقات الحسبة او المواسم او اي أحداث تخُص المملكة، للتأكُد من نزاهة المُنافسة</p>
+        </div>
+        
+        <div class="card">
+          <div class="symbol">📈</div>
+          <h2>لجنة التقييم</h2>
+          <p>هي اللجنة المسؤولة عن مُراقبة النقابات و الإداريين كذلك بأوقات الحسبة او المواسم او اي أحداث يخُص المملكة.</p>
+        </div>
+        
+        <div class="card">
+          <div class="symbol">💻</div>
+          <h2>لجنة البرمجة</h2>
+          <p>هي اللجنة المسؤولة عن القيام بجميع مواقع و برمجيات المملكة، لتُعاصر التطور البرمجي والتكنولوجي.</p>
+        </div>
+        
+        <div class="card">
+          <div class="symbol">🚨</div>
+          <h2>لجنة المخالفات</h2>
+          <p>هي المسؤولة عن رصد مُخالفات نقابات و إداريين المملكة.</p>
+        </div>
+        
+        <div class="card">
+          <div class="symbol">🕌</div>
+          <h2>اللجنة الدينية</h2>
+          <p>هي اللجنة المسؤولة عن التذكير بالأذكار الصباحية و المسائية، وكذلك أدعية و أذكار دينية على مدار اليوم</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unions Page -->
+    <section id="unions" class="page">
+      <div class="empty-state">
+        <div class="symbol">🏛️</div>
+        <h1>النقابات</h1>
+        <p style="font-size: 1.8rem; margin: 24px 0; color: var(--gold-primary);">ستُحدد النقابات قريباً</p>
+        <p style="font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto; line-height: 1.8;">
+          نعمل حالياً على تحديد هيكل النقابات ومهام كل نقابة داخل مملكة بلّورد. ستتم إضافة هذه الصفحة بالكامل عند اكتمال الترتيبات.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ Page -->
+    <section id="faq" class="page">
+      <div class="hero">
+        <h1>الأسئلة الشائعة</h1>
+        <p>الإجابة على أكثر الأسئلة تكراراً حول مملكة بلّورد ونظامها</p>
+      </div>
+
+      <div class="section" style="max-width: 800px; margin: 0 auto;">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>كيف يمكنني الانضمام إلى مملكة بلّورد؟</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          </div>
+          <div class="faq-answer">
+            للإنضمام إلى مملكة بلّورد، يجب عليك تلبية الشروط المطلوبة وتعبئة نموذج الانضمام الذي سيظهر عند فتح باب القبول.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>ما هي الرتب المتاحة في المملكة؟</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          </div>
+          <div class="faq-answer">
+            تتنوع رتب المملكة من اللورد إلى الجنرالات والمستشارين والمدراء والقادة والإداريين والأعضاء. كل رتبة لها صلاحيات ومسؤوليات خاصة.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>كيف يتم تقييم الأعضاء؟</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          </div>
+          <div class="faq-answer">
+            يتم تقييم الأعضاء بناءً على نشاطهم وتفاعلهم وانجازاتهم داخل المملكة وفق معايير محددة من قبل لجان التقييم والمراقبة.
+          </div>
+        </div>
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>هل هناك أنشطة دورية في المملكة؟</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          </div>
+          <div class="faq-answer">
+            نعم، تنظم المملكة فعاليات وبطولات وأنشطة ثقافية ودينية بشكل دوري. يمكنك متابعة أقسام المجالس لمعرفة المواعيد والتفاصيل.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>مملكة بلّورد © 2026 - جميع الحقوق محفوظة</p>
+      <p class="mt-4" style="color: var(--gold-primary); font-style: italic;">"نَحْنُ الَّذِي لاَ نَتَكَرَّر"</p>
+    </div>
+  </footer>
+
+  <!-- Robot Assistant -->
+  <div class="robot-container hidden" id="robot-container">
+    <div class="speech-bubble">
+      <div class="bubble-header">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5a8.5 8.5 0 1 0-8.5-8.5c.198 3.387 2.218 6.38 5.05 7.822"></path><path d="M9 15.5c0-3.5 2-7 5-7"></path><path d="M16.5 15.5c-2 0-3.5 2-3.5 4.5 0 1.5 1 3 2 3.5"></path></svg>
+        <div class="bubble-title">المُساعد الذكي</div>
+      </div>
+      <div class="bubble-content" id="robot-summary">
+        مرحبًا! هذه الصفحة تحتوي على معلومات مهمة. اكتشف المزيد بالتمرير.
+      </div>
+    </div>
+    <div class="robot" id="robot">
+      <div class="robot-base-glow"></div>
+      <div class="robot-body">
+        <div class="robot-head">
+          <div class="antenna">
+            <div class="antenna-tip"></div>
+          </div>
+          <div class="robot-face">
+            <div class="eye left-eye"></div>
+            <div class="eye right-eye"></div>
+          </div>
+        </div>
+        <div class="arm arm-right"></div>
+        <div class="arm arm-left"></div>
+        <div class="chest-plate"></div>
+        <div class="chest-light"></div>
+      </div>
+      <div class="close-btn" id="close-robot">✕</div>
+    </div>
+  </div>
+
+  <script>
+    // Safe storage wrapper to handle sandboxed environments
+    const safeStorage = {
+      getItem: function(key) {
+        try {
+          // Try to access sessionStorage
+          return sessionStorage.getItem(key);
+        } catch (e) {
+          // Fallback to in-memory storage if sessionStorage is not available
+          return this.memoryStorage[key] || null;
+        }
+      },
+      
+      setItem: function(key, value) {
+        try {
+          // Try to access sessionStorage
+          sessionStorage.setItem(key, value);
+        } catch (e) {
+          // Fallback to in-memory storage if sessionStorage is not available
+          this.memoryStorage[key] = value;
+        }
+      },
+      
+      memoryStorage: {}
+    };
+
+    // Navigation functionality
+    document.addEventListener('DOMContentLoaded', function() {
+      const navLinks = document.querySelectorAll('.nav-links a');
+      const pages = document.querySelectorAll('.page');
+      const menuToggle = document.getElementById('menu-toggle');
+      const navLinksContainer = document.getElementById('nav-links');
+      const homeLink = document.getElementById('home-link');
+      const robotContainer = document.getElementById('robot-container');
+      const closeRobotBtn = document.getElementById('close-robot');
+      
+      // Set initial page summary
+      updateRobotSummary();
+      
+      // Page navigation
+      navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          
+          // Update active nav link
+          navLinks.forEach(l => l.classList.remove('active'));
+          this.classList.add('active');
+          
+          // Show selected page
+          const pageId = this.getAttribute('data-page');
+          pages.forEach(page => {
+            page.classList.remove('active');
+            if (page.id === pageId) {
+              page.classList.add('active');
+            }
+          });
+          
+          // Close mobile menu if open
+          navLinksContainer.classList.remove('active');
+          
+          // Show robot for this page if not shown in this session
+          checkAndShowRobot(pageId);
+          
+          // Update robot summary
+          updateRobotSummary();
+        });
+      });
+      
+      // Home logo navigation
+      homeLink.addEventListener('click', function() {
+        navLinks.forEach(l => l.classList.remove('active'));
+        document.querySelector('[data-page="home"]').classList.add('active');
+        
+        pages.forEach(page => {
+          page.classList.remove('active');
+          if (page.id === 'home') {
+            page.classList.add('active');
+          }
+        });
+        
+        checkAndShowRobot('home');
+        updateRobotSummary();
+      });
+      
+      // Mobile menu toggle
+      menuToggle.addEventListener('click', function() {
+        navLinksContainer.classList.toggle('active');
+      });
+      
+      // Close robot assistant
+      closeRobotBtn.addEventListener('click', function() {
+        robotContainer.classList.add('hidden');
+        const currentPage = document.querySelector('.nav-links a.active').getAttribute('data-page');
+        safeStorage.setItem(`robotShown_${currentPage}`, 'true');
+      });
+      
+      // Initialize robot for current page
+      const currentPage = document.querySelector('.nav-links a.active').getAttribute('data-page');
+      checkAndShowRobot(currentPage);
+    });
+    
+    function checkAndShowRobot(pageId) {
+      const robotShown = safeStorage.getItem(`robotShown_${pageId}`);
+      const robotContainer = document.getElementById('robot-container');
+      
+      if (!robotShown) {
+        setTimeout(() => {
+          robotContainer.classList.remove('hidden');
+        }, 500);
+      } else {
+        robotContainer.classList.add('hidden');
+      }
+    }
+    
+    function updateRobotSummary() {
+      const currentPage = document.querySelector('.page.active');
+      const robotSummary = document.getElementById('robot-summary');
+      
+      if (!currentPage) return;
+      
+      const pageTitle = currentPage.querySelector('h1')?.textContent || '';
+      const paragraphs = currentPage.querySelectorAll('p');
+      let summaryText = pageTitle + ' ';
+      
+      for (let i = 0; i < Math.min(2, paragraphs.length); i++) {
+        summaryText += paragraphs[i].textContent + ' ';
+      }
+      
+      // Arabic-aware truncation
+      if (summaryText.length > 80) {
+        summaryText = summaryText.substring(0, 80) + '...';
+      }
+      
+      robotSummary.textContent = summaryText || 'مرحبًا! هذه الصفحة تحتوي على معلومات مهمة. اكتشف المزيد بالتمرير.';
+    }
+    
+    // Test for Qur'anic diacritics support
+    document.addEventListener('DOMContentLoaded', function() {
+      const testElement = document.createElement('div');
+      testElement.textContent = 'سُبْحَانَ ٱللَّهِ ۩ يَا أَيُّهَا ٱلَّذِينَ آمَنُواْ ﷽';
+      testElement.style.position = 'absolute';
+      testElement.style.left = '-9999px';
+      testElement.style.opacity = '0';
+      document.body.appendChild(testElement);
+    });
+  </script>
+</body>
+</html>
